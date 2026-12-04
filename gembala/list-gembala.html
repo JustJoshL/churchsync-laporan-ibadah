@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List Laporan Ibadah – Gembala IR – ChurchSync</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* Header Seksi ala Usher (Judul Kiri + Counter Kanan) */
+    .list-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .list-section-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .list-section-count {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .stack-gap-10 {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Kartu Laporan Terkini */
+    .current-report-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .report-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .report-branch-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .report-branch-meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Grid 2 Tombol Aksi di Bawah Kartu */
+    .action-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .list-action-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .list-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Variasi Tombol Evaluasi (Kiri) */
+    .btn-eval-outline {
+      background-color: var(--card-bg);
+      color: var(--primary-blue);
+      border: 1.5px solid var(--primary-blue);
+    }
+
+    .btn-eval-outline:hover {
+      background-color: var(--surface-muted);
+    }
+
+    .btn-eval-draft {
+      background-color: var(--primary-yellow);
+      color: var(--text-primary);
+    }
+
+    .btn-eval-draft:hover {
+      background-color: var(--primary-yellow-hover);
+    }
+
+    .btn-eval-new {
+      background-color: var(--primary-blue);
+      color: var(--text-light);
+    }
+
+    .btn-eval-new:hover {
+      background-color: var(--primary-blue-hover);
+    }
+
+    /* Variasi Tombol Tinjauan (Kanan) */
+    .btn-review-ready {
+      background-color: var(--primary-blue);
+      color: var(--text-light);
+    }
+
+    .btn-review-ready:hover {
+      background-color: var(--primary-blue-hover);
+    }
+
+    .btn-review-approved {
+      background-color: var(--success-bg, #DCFCE7);
+      color: var(--success-text, #166534);
+      border: 1px solid #86EFAC;
+    }
+
+    .btn-review-approved:hover {
+      background-color: #BBF7D0;
+    }
+
+    .btn-review-revision {
+      background-color: #FEE2E2;
+      color: var(--danger-red, #DC2626);
+      border: 1px solid #FCA5A5;
+    }
+
+    .btn-review-revision:hover {
+      background-color: #FECACA;
+    }
+
+    .btn-review-locked {
+      background-color: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+
+    .btn-review-locked:hover {
+      background-color: #CBD5E1;
+    }
+
+    /* Kartu Riwayat Laporan */
+    .history-report-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .history-report-card:hover {
+      border-color: var(--primary-blue);
+      background-color: var(--surface-muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-shell">
+    <!-- Top Navbar -->
+    <header class="top-navbar">
+      <div class="brand-group">
+        <button type="button" class="hamburger-btn" onclick="openNavDrawer()" aria-label="Buka Menu Navigasi">☰</button>
+        <a href="dashboard-gembala.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+          <img src="../img/churchsync-logo.png" alt="Logo ChurchSync" class="brand-logo-img"
+            onerror="this.style.display='none'" />
+          <div style="display: flex; flex-direction: column;">
+            <span class="brand-title-text">ChurchSync</span>
+            <span class="brand-subtitle-text">ALL ABOUT OUR CHURCH</span>
+          </div>
+        </a>
+      </div>
+      <a href="../index.html" class="role-pill" title="Ganti Peran Pengguna">
+        <span>Gembala IR</span>
+        <span style="color: #FFC107;">⇄</span>
+      </a>
+    </header>
+
+    <!-- Sticky Sub-Header (< Kembali ke Dashboard) -->
+    <div class="sticky-back-bar">
+      <a href="dashboard-gembala.html" class="back-link">‹ Kembali ke Dashboard</a>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <div class="page-header">
+        <h1 class="page-title">List Laporan Ibadah</h1>
+        <p class="page-subtitle">Selesaikan evaluasi IR sebelum meninjau laporan ibadah dari Usher.</p>
+      </div>
+
+      <!-- Bagian Laporan Terkini -->
+      <section aria-label="Laporan Terkini">
+        <div class="list-section-header">
+          <h2 class="list-section-title">Laporan Terkini</h2>
+          <span class="list-section-count">3 Sesi</span>
+        </div>
+        <div id="current-reports-list" class="stack-gap-10"></div>
+      </section>
+
+      <!-- Bagian Riwayat Laporan -->
+      <!-- Bagian Riwayat Laporan -->
+      <section aria-label="Riwayat Laporan">
+        <div class="list-section-header">
+          <h2 class="list-section-title">Riwayat Laporan</h2>
+          <span class="list-section-count">3 Laporan</span>
+        </div>
+
+        <div class="stack-gap-10">
+          <!-- Riwayat 1: D'Botanica -->
+          <div class="current-report-card">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+              <div class="report-info-block">
+                <span class="report-branch-title">Ibadah Raya Youth D'Botanica</span>
+                <span class="report-branch-meta">Minggu, 18 Okt 2026 • 142 Jemaat • ★ 4.8</span>
+              </div>
+              <span class="badge badge-success" style="padding: 5px 10px; font-size: 11px; flex-shrink: 0;">Sudah
+                Ditinjau</span>
+            </div>
+            <div class="action-grid-2">
+              <button type="button" class="list-action-btn btn-eval-outline"
+                onclick="openHistoryEval('18okt-botanica')">Lihat Evaluasi</button>
+              <button type="button" class="list-action-btn btn-review-approved"
+                onclick="openHistoryDetail('18okt-botanica')">Lihat Laporan</button>
+            </div>
+          </div>
+
+          <!-- Riwayat 2: Kosambi -->
+          <div class="current-report-card">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+              <div class="report-info-block">
+                <span class="report-branch-title">Ibadah Raya Youth Kosambi</span>
+                <span class="report-branch-meta">Minggu, 18 Okt 2026 • 95 Jemaat • ★ 4.3</span>
+              </div>
+              <span class="badge badge-success" style="padding: 5px 10px; font-size: 11px; flex-shrink: 0;">Sudah
+                Ditinjau</span>
+            </div>
+            <div class="action-grid-2">
+              <button type="button" class="list-action-btn btn-eval-outline"
+                onclick="openHistoryEval('18okt-kosambi')">Lihat Evaluasi</button>
+              <button type="button" class="list-action-btn btn-review-approved"
+                onclick="openHistoryDetail('18okt-kosambi')">Lihat Laporan</button>
+            </div>
+          </div>
+
+          <!-- Riwayat 3: Kopo Mas -->
+          <div class="current-report-card">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+              <div class="report-info-block">
+                <span class="report-branch-title">Ibadah Raya Youth Kopo Mas</span>
+                <span class="report-branch-meta">Minggu, 18 Okt 2026 • 110 Jemaat • ★ 3.4</span>
+              </div>
+              <span class="badge badge-success" style="padding: 5px 10px; font-size: 11px; flex-shrink: 0;">Sudah
+                Ditinjau</span>
+            </div>
+            <div class="action-grid-2">
+              <button type="button" class="list-action-btn btn-eval-outline"
+                onclick="openHistoryEval('18okt-kopomas')">Lihat Evaluasi</button>
+              <button type="button" class="list-action-btn btn-review-approved"
+                onclick="openHistoryDetail('18okt-kopomas')">Lihat Laporan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Info Prasyarat / Status Tinjauan -->
+    <div id="info-modal" class="modal-backdrop hidden" onclick="closeInfoModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <h3 id="modal-title" class="card-title" style="margin-bottom: 8px;">Informasi</h3>
+        <p id="modal-desc" style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+        </p>
+        <button type="button" class="btn btn-primary btn-full" onclick="closeInfoModal()">Mengerti</button>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Navigasi (Navy & Gold) -->
+    <div id="nav-drawer" class="nav-drawer-backdrop hidden" onclick="closeNavDrawer()">
+      <div class="nav-drawer-container">
+        <aside class="nav-drawer-panel" onclick="event.stopPropagation()">
+          <div>
+            <div class="drawer-brand-header">
+              <div style="display: flex; align-items: center; gap: 9px;">
+                <img src="../img/churchsync-logo.png" alt="Logo ChurchSync" width="32" height="32"
+                  style="object-fit: contain;" onerror="this.style.display='none'" />
+                <div>
+                  <div
+                    style="font-family: Georgia, serif; font-size: 15.5px; font-weight: 700; color: #FFC107; line-height: 1.1;">
+                    ChurchSync</div>
+                  <div
+                    style="font-size: 8px; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; opacity: 0.9; margin-top: 2px;">
+                    ALL ABOUT OUR CHURCH</div>
+                </div>
+              </div>
+              <button type="button" class="drawer-close-btn" onclick="closeNavDrawer()"
+                aria-label="Tutup Menu">✕</button>
+            </div>
+
+            <nav class="drawer-nav-list">
+              <a href="dashboard-gembala.html" class="drawer-link">Dashboard</a>
+              <a href="list-gembala.html" class="drawer-link active">List Laporan Ibadah</a>
+            </nav>
+          </div>
+
+          <div class="drawer-footer">
+            <a href="../index.html" class="drawer-logout-btn">
+              <span style="color: #FF8A80; font-size: 15px;">⏻</span>
+              <span>Logout</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EVAL_STORAGE_KEY = 'churchsync_gembala_eval_v1';
+    const VALIDATION_STORAGE_KEY = 'churchsync_gembala_validation_v1';
+
+    const defaultReportsState = [
+      {
+        id: '25okt-botanica',
+        title: "Ibadah Raya Youth D'Botanica",
+        meta: 'Minggu, 25 Okt 2026 • 11:00 WIB',
+        evalStatus: 'done',       // 'none' | 'draft' | 'done'
+        usherStatus: 'submitted', // 'none' | 'draft' | 'submitted'
+        validationStatus: 'pending' // 'pending' | 'approved' | 'revision'
+      },
+      {
+        id: '25okt-kosambi',
+        title: 'Ibadah Raya Youth Kosambi',
+        meta: 'Minggu, 25 Okt 2026 • 11:00 WIB',
+        evalStatus: 'draft',
+        usherStatus: 'draft',
+        validationStatus: 'pending'
+      },
+      {
+        id: '25okt-kopomas',
+        title: 'Ibadah Raya Youth Kopo Mas',
+        meta: 'Minggu, 25 Okt 2026 • 11:00 WIB',
+        evalStatus: 'none',
+        usherStatus: 'none',
+        validationStatus: 'pending'
+      }
+    ];
+
+    function getReportsState() {
+      try {
+        const savedEval = JSON.parse(localStorage.getItem(EVAL_STORAGE_KEY) || '{}');
+        const savedValidation = JSON.parse(localStorage.getItem(VALIDATION_STORAGE_KEY) || '{}');
+        return defaultReportsState.map((item) => ({
+          ...item,
+          evalStatus: savedEval[item.id]?.evalStatus || item.evalStatus,
+          usherStatus: savedEval[item.id]?.usherStatus || item.usherStatus,
+          validationStatus: savedValidation[item.id]?.status || item.validationStatus
+        }));
+      } catch (e) {
+        return defaultReportsState;
+      }
+    }
+
+    function renderCurrentReports() {
+      const container = document.getElementById('current-reports-list');
+      const reports = getReportsState();
+
+      container.innerHTML = reports.map((rep) => {
+        let evalBtnClass = 'btn-eval-new';
+        let evalBtnText = 'Isi Evaluasi';
+
+        if (rep.evalStatus === 'done') {
+          evalBtnClass = 'btn-eval-outline';
+          evalBtnText = 'Lihat Evaluasi';
+        } else if (rep.evalStatus === 'draft') {
+          evalBtnClass = 'btn-eval-draft';
+          evalBtnText = 'Lanjut Evaluasi';
+        }
+
+        let reviewBtnClass = 'btn-review-locked';
+        let reviewBtnText = 'Menunggu Usher';
+
+        if (rep.usherStatus === 'submitted') {
+          if (rep.validationStatus === 'approved') {
+            reviewBtnClass = 'btn-review-approved';
+            reviewBtnText = 'Sudah Ditinjau';
+          } else if (rep.validationStatus === 'revision') {
+            reviewBtnClass = 'btn-review-revision';
+            reviewBtnText = 'Perlu Revisi';
+          } else {
+            reviewBtnClass = 'btn-review-ready';
+            reviewBtnText = 'Tinjau Laporan';
+          }
+        } else if (rep.usherStatus === 'draft') {
+          reviewBtnClass = 'btn-review-locked';
+          reviewBtnText = 'Diisi Usher';
+        }
+
+        return `
+          <div class="current-report-card">
+            <div class="report-info-block">
+              <span class="report-branch-title">${rep.title}</span>
+              <span class="report-branch-meta">${rep.meta}</span>
+            </div>
+            <div class="action-grid-2">
+              <button type="button" class="list-action-btn ${evalBtnClass}"
+                onclick="handleEvalAction('${rep.id}')">${evalBtnText}</button>
+              <button type="button" class="list-action-btn ${reviewBtnClass}"
+                onclick="handleReviewAction('${rep.id}')">${reviewBtnText}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleEvalAction(reportId) {
+      window.location.href = `evaluasi-gembala.html?id=${encodeURIComponent(reportId)}`;
+    }
+
+    function handleReviewAction(reportId) {
+      const rep = getReportsState().find((item) => item.id === reportId);
+      if (!rep) return;
+
+      if (rep.usherStatus === 'submitted') {
+        window.location.href = `detail-gembala.html?id=${encodeURIComponent(reportId)}`;
+        return;
+      }
+
+      if (rep.usherStatus === 'draft') {
+        showInfoModal(
+          'Laporan Masih Diisi Usher',
+          'Usher sudah memulai draft laporan untuk ibadah ini, tetapi belum mengirimkannya. Laporan bisa ditinjau setelah Usher menekan tombol kirim laporan.'
+        );
+      } else {
+        showInfoModal(
+          'Menunggu Draft Usher',
+          'Usher belum membuat draft laporan untuk sesi ibadah ini. Silakan periksa kembali setelah laporan dikirimkan.'
+        );
+      }
+    }
+
+    function openHistoryDetail(historyId) {
+      window.location.href = `detail-gembala.html?id=${encodeURIComponent(historyId)}`;
+    }
+
+    function showInfoModal(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    function openNavDrawer() {
+      document.getElementById('nav-drawer').classList.remove('hidden');
+    }
+
+    function closeNavDrawer() {
+      document.getElementById('nav-drawer').classList.add('hidden');
+    }
+
+    function openHistoryEval(historyId) {
+      window.location.href = `evaluasi-gembala.html?id=${encodeURIComponent(historyId)}`;
+    }
+
+    renderCurrentReports();
+  </script>
+</body>
+
+</html>

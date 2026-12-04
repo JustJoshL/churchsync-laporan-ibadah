@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="KP Joshua Lewi (2473018)" />
+  <title>List Laporan Ibadah — ChurchSync</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .section-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-label-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .section-label-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .report-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .report-row-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .report-row-card.is-clickable {
+      cursor: pointer;
+    }
+
+    .report-row-card.is-clickable:hover {
+      border-color: var(--primary-blue);
+    }
+
+    .report-row-card.is-urgent {
+      border-color: var(--danger-border);
+      background-color: #FFFBFB;
+    }
+
+    .report-meta-col {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .report-session-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .report-session-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .report-action-col {
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-shell">
+
+    <!-- Header 1: Top Navbar -->
+    <header class="top-navbar">
+      <div class="brand-group">
+        <button type="button" class="hamburger-btn" onclick="openNavDrawer()" aria-label="Buka Menu Navigasi">☰</button>
+        <a href="dashboard-usher.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+          <img src="../img/churchsync-logo.png" alt="Logo ChurchSync" class="brand-logo-img"
+            onerror="this.style.display='none'" />
+          <div style="display: flex; flex-direction: column;">
+            <span class="brand-title-text">ChurchSync</span>
+            <span class="brand-subtitle-text">ALL ABOUT OUR CHURCH</span>
+          </div>
+        </a>
+      </div>
+      <a href="../index.html" class="role-pill" title="Ganti Peran Pengguna">
+        <span>Usher</span>
+        <span style="color: #FFC107;">⇄</span>
+      </a>
+    </header>
+
+
+    <!-- Header 2: Sticky Sub-Header Navigasi (Bersih tanpa indikator peran) -->
+    <div class="sticky-back-bar">
+      <a href="dashboard-usher.html" class="back-link">
+        <span>‹</span>
+        <span>Kembali ke Dashboard</span>
+      </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+      <!-- Judul Halaman -->
+      <div class="page-header">
+        <h1 class="page-title">List Laporan Ibadah</h1>
+        <p class="page-subtitle">Pilih sesi ibadah untuk mengisi laporan atau meninjau riwayat.</p>
+      </div>
+
+      <!-- BAGIAN 1: LAPORAN TERKINI -->
+      <section aria-labelledby="heading-terkini">
+        <div class="section-label-row">
+          <h2 id="heading-terkini" class="section-label-title">Laporan Terkini</h2>
+          <span id="count-terkini" class="section-label-count">1 Sesi</span>
+        </div>
+
+        <div id="list-terkini" class="report-stack"></div>
+      </section>
+
+      <!-- BAGIAN 2: RIWAYAT LAPORAN -->
+      <section aria-labelledby="heading-riwayat">
+        <div class="section-label-row">
+          <h2 id="heading-riwayat" class="section-label-title">Riwayat Laporan</h2>
+          <span id="count-riwayat" class="section-label-count">4 Laporan</span>
+        </div>
+
+        <div id="list-riwayat" class="report-stack"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Drawer Menu Navigasi -->
+  <div id="nav-drawer" class="nav-drawer-backdrop hidden" onclick="closeNavDrawer()">
+    <div class="nav-drawer-container">
+      <aside class="nav-drawer-panel" onclick="event.stopPropagation()">
+        <div>
+          <!-- Brand Header -->
+          <div class="drawer-brand-header">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <img src="../img/churchsync-logo.png" alt="Logo ChurchSync" width="32" height="32"
+                style="object-fit: contain;" onerror="this.style.display='none'" />
+              <div>
+                <div
+                  style="font-family: Georgia, serif; font-size: 15.5px; font-weight: 700; color: #FFC107; line-height: 1.1;">
+                  ChurchSync</div>
+                <div
+                  style="font-size: 8px; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; opacity: 0.9; margin-top: 2px;">
+                  ALL ABOUT OUR CHURCH</div>
+              </div>
+            </div>
+            <button type="button" class="drawer-close-btn" onclick="closeNavDrawer()" aria-label="Tutup Menu">✕</button>
+          </div>
+
+          <!-- Daftar Menu (Pindahkan class 'active' sesuai halaman) -->
+          <nav class="drawer-nav-list">
+            <a href="dashboard-usher.html" class="drawer-link active">Dashboard</a>
+            <a href="list-usher.html" class="drawer-link">List Laporan Ibadah</a>
+          </nav>
+        </div>
+
+        <!-- Tombol Logout -->
+        <div class="drawer-footer">
+          <a href="../index.html" class="drawer-logout-btn">
+            <span style="color: #FF8A80; font-size: 15px;">⏻</span>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau Catatan Revisi -->
+  <div id="revision-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <span class="badge badge-danger">⚠ Perlu Direvisi</span>
+        <button type="button" onclick="closeRevisionModal()"
+          style="background: none; border: none; font-size: 18px; color: #64748B; cursor: pointer;">✕</button>
+      </div>
+
+      <h3 id="rev-modal-title" style="font-size: 15.5px; font-weight: 700; color: #1E3264; margin-bottom: 2px;">
+        Ibadah Raya Youth D'Botanica
+      </h3>
+      <p id="rev-modal-date" style="font-size: 12px; color: #64748B; margin-bottom: 12px;">
+        Minggu, 15 November 2026
+      </p>
+
+      <div class="card-revision" style="margin-bottom: 16px;">
+        <div class="card-revision-title">Catatan dari Gembala IR:</div>
+        <p id="rev-modal-note" class="card-revision-text" style="margin-bottom: 0;"></p>
+      </div>
+
+      <div class="btn-group-2">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeRevisionModal()">Tutup</button>
+        <a href="form-usher.html" class="btn btn-danger btn-sm">Perbaiki Sekarang</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'churchsync_report_v1';
+
+    function openNavDrawer() {
+      document.getElementById('nav-drawer').classList.remove('hidden');
+    }
+
+    function closeNavDrawer() {
+      document.getElementById('nav-drawer').classList.add('hidden');
+    }
+
+    function getActiveReportState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildTerkiniItems() {
+      const saved = getActiveReportState();
+      const status = saved ? saved.status : 'belum';
+      const savedSections = saved && saved.savedSections ? saved.savedSections : {};
+      const doneCount = [savedSections.ministers, savedSections.info, savedSections.attendance, savedSections.survey].filter(Boolean).length;
+      const totalJemaat = saved && saved.attendance ? (saved.attendance.totalPria + saved.attendance.totalWanita) : 0;
+
+      let botanicaSub = 'Minggu, 15 Nov 2026 • 11:00 WIB';
+      if (status === 'belum_selesai' || status === 'sudah_diisi') {
+        botanicaSub = `Minggu, 15 Nov 2026 • Draft (${doneCount}/4 tersimpan)`;
+      } else if (status === 'revisi') {
+        botanicaSub = 'Minggu, 15 Nov 2026 • Dikembalikan Gembala IR';
+      } else if (status === 'terkirim') {
+        botanicaSub = 'Minggu, 15 Nov 2026 • Terkirim ke Gembala IR';
+      } else if (status === 'disetujui') {
+        botanicaSub = `Minggu, 15 Nov 2026 • ${totalJemaat || 150} Jemaat`;
+      }
+
+      return [
+        {
+          id: '15nov-botanica',
+          title: (saved && saved.session) || "Ibadah Raya Youth D'Botanica",
+          subtitle: botanicaSub,
+          status: status,
+          revisionNote: (saved && saved.revisionNote) || 'Total jemaat baru belum sinkron dengan catatan meja penyambutan.'
+        }
+      ];
+    }
+
+    const RIWAYAT_ITEMS = [
+      {
+        id: '8nov-botanica',
+        title: "Ibadah Raya Youth D'Botanica",
+        subtitle: 'Minggu, 8 Nov 2026 • 142 Jemaat • ★ 4.6',
+        status: 'disetujui'
+      },
+      {
+        id: '8nov-kosambi',
+        title: 'Ibadah Raya Youth Kosambi',
+        subtitle: 'Minggu, 8 Nov 2026 • 95 Jemaat • ★ 4.5',
+        status: 'disetujui'
+      },
+      {
+        id: '8nov-kopomas',
+        title: 'Ibadah Raya Youth Kopo Mas',
+        subtitle: 'Minggu, 8 Nov 2026 • 110 Jemaat • ★ 4.7',
+        status: 'disetujui'
+      },
+      {
+        id: '1nov-botanica',
+        title: "Ibadah Raya Youth D'Botanica",
+        subtitle: 'Minggu, 1 Nov 2026 • 150 Jemaat • ★ 4.6',
+        status: 'disetujui'
+      }
+    ];
+
+    function renderActionControl(item) {
+      if (item.status === 'revisi') {
+        return `<button type="button" onclick="openRevisionModal()" class="btn btn-danger btn-sm">Perlu direvisi ›</button>`;
+      }
+      if (item.status === 'belum_selesai' || item.status === 'sudah_diisi') {
+        return `<a href="form-usher.html" class="btn btn-accent btn-sm">Lanjutkan Draft</a>`;
+      }
+      if (item.status === 'terkirim') {
+        return `<span class="badge badge-warning">Menunggu Persetujuan</span>`;
+      }
+      if (item.status === 'disetujui') {
+        return `<span class="badge badge-success">Disetujui</span>`;
+      }
+      return `<a href="form-usher.html" class="btn btn-primary btn-sm">Buat Laporan</a>`;
+    }
+
+    function renderLists() {
+      const terkiniItems = buildTerkiniItems();
+
+      document.getElementById('count-terkini').textContent = `${terkiniItems.length} Sesi`;
+      document.getElementById('count-riwayat').textContent = `${RIWAYAT_ITEMS.length} Laporan`;
+
+      const terkiniContainer = document.getElementById('list-terkini');
+      terkiniContainer.innerHTML = terkiniItems.map(item => {
+        const isRevisi = item.status === 'revisi';
+        const isReadOnlyLink = item.status === 'terkirim' || item.status === 'disetujui';
+        const clickAttr = isReadOnlyLink
+          ? `onclick="window.location.href='detail-usher.html?id=${item.id}'"`
+          : (isRevisi ? `onclick="openRevisionModal()"` : '');
+
+        return `
+          <article class="report-row-card ${(isReadOnlyLink || isRevisi) ? 'is-clickable' : ''} ${isRevisi ? 'is-urgent' : ''}" ${clickAttr}>
+            <div class="report-meta-col">
+              <div class="report-session-name">${item.title}</div>
+              <div class="report-session-sub">${item.subtitle}</div>
+            </div>
+            <div class="report-action-col" onclick="event.stopPropagation()">
+              ${renderActionControl(item)}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const riwayatContainer = document.getElementById('list-riwayat');
+      riwayatContainer.innerHTML = RIWAYAT_ITEMS.map(item => `
+        <article class="report-row-card is-clickable" onclick="window.location.href='detail-usher.html?id=${item.id}'">
+          <div class="report-meta-col">
+            <div class="report-session-name">${item.title}</div>
+            <div class="report-session-sub">${item.subtitle}</div>
+          </div>
+          <div class="report-action-col">
+            ${renderActionControl(item)}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openRevisionModal() {
+      const saved = getActiveReportState();
+      document.getElementById('rev-modal-title').textContent = (saved && saved.session) || "Ibadah Raya Youth D'Botanica";
+      document.getElementById('rev-modal-date').textContent = (saved && saved.date) || 'Minggu, 15 November 2026';
+      document.getElementById('rev-modal-note').textContent = `"${(saved && saved.revisionNote) || 'Total jemaat baru belum sinkron dengan catatan meja penyambutan, mohon dicek kembali.'}"`;
+      document.getElementById('revision-modal').classList.remove('hidden');
+    }
+
+    function closeRevisionModal() {
+      document.getElementById('revision-modal').classList.add('hidden');
+    }
+
+    renderLists();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="KP Joshua Lewi (2473018)" />
+    <title>Laporan Ibadah Usher — ChurchSync</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        /* Kartu Form Hi-Fi Figma */
+        .form-card {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(30, 50, 100, 0.04);
+        }
+
+        .card-top-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .card-icon-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: #EEF2F6;
+            color: #1E3264;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .card-heading {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #1E3264;
+            line-height: 1.3;
+        }
+
+        .card-subtext {
+            font-size: 12px;
+            color: #64748B;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        /* Banner Revisi */
+        .revision-alert {
+            background-color: #FEF2F2;
+            border: 1.5px solid #FCA5A5;
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        /* Field Input Informasi Utama */
+        .field-block {
+            margin-bottom: 12px;
+        }
+
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .field-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1E293B;
+        }
+
+        .req-star {
+            color: #DC2626;
+        }
+
+        .auto-tag {
+            font-size: 11px;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #1E293B;
+            background-color: #FFFFFF;
+        }
+
+        .form-input[readonly] {
+            background-color: #F8FAFC;
+            color: #334155;
+        }
+
+        .time-range-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .time-pair {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .time-input {
+            width: 100%;
+            height: 38px;
+            padding: 0 6px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 12.5px;
+            color: #1E293B;
+            background-color: #FFFFFF;
+        }
+
+        /* Stepper Kehadiran Jemaat */
+        .att-group-box {
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .att-group-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1E3264;
+            margin-bottom: 10px;
+        }
+
+        .att-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .att-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .att-label {
+            font-size: 13.5px;
+            color: #1E293B;
+            font-weight: 500;
+        }
+
+        .stepper-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #CBD5E1;
+            border-radius: 999px;
+            overflow: hidden;
+            height: 34px;
+            background-color: #FFFFFF;
+        }
+
+        .stepper-box .stepper-btn {
+            width: 36px;
+            height: 100%;
+            border: none;
+            border-radius: 0;
+            background-color: #F8FAFC;
+            color: #1E3264;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .stepper-box .stepper-btn:active {
+            background-color: #E2E8F0;
+            color: #1E3264;
+        }
+
+        .stepper-input {
+            width: 48px;
+            height: 100%;
+            border: none;
+            border-left: 1px solid #E2E8F0;
+            border-right: 1px solid #E2E8F0;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1E293B;
+        }
+
+        .att-total-pill {
+            width: 122px;
+            height: 32px;
+            border-radius: 999px;
+            background-color: #E2E8F0;
+            color: #1E3264;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Angket Evaluasi Jemaat */
+        .survey-live-bar {
+            background-color: #EEF2F6;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .informant-acc {
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .informant-header {
+            width: 100%;
+            background-color: #FFFFFF;
+            border: none;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1E3264;
+            cursor: pointer;
+        }
+
+        .informant-header.is-locked {
+            background-color: #F0FDF4;
+        }
+
+        .lock-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background-color: #DCFCE7;
+            color: #15803D;
+        }
+
+        .informant-body {
+            padding: 12px;
+            border-top: 1px solid #E2E8F0;
+            background-color: #FAFAF9;
+        }
+
+        .survey-q-block {
+            margin-bottom: 14px;
+        }
+
+        .survey-q-text {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1E293B;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .likert-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            max-width: 270px;
+            margin: 0 auto;
+        }
+
+        .likert-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #94A3B8;
+            background-color: #FFFFFF;
+            color: #1E293B;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.12s ease;
+        }
+
+        .likert-circle.selected {
+            background-color: #1E3264;
+            border-color: #1E3264;
+            color: #FFFFFF;
+        }
+
+        .likert-circle:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-lock-informant {
+            width: 100%;
+            height: 38px;
+            margin-top: 4px;
+            border-radius: 9px;
+            border: none;
+            background-color: #1E3264;
+            color: #FFFFFF;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-unlock-informant {
+            width: 100%;
+            height: 36px;
+            margin-top: 4px;
+            border-radius: 9px;
+            border: 1px solid #94A3B8;
+            background-color: #FFFFFF;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Textarea Feedback */
+        .feedback-textarea {
+            width: 100%;
+            min-height: 92px;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #1E293B;
+            line-height: 1.45;
+            resize: vertical;
+        }
+
+        /* Footer Tiap Kartu */
+        .card-save-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .save-status-box {
+            text-align: right;
+            line-height: 1.25;
+        }
+
+        .save-status-label {
+            font-size: 11px;
+            color: #64748B;
+            display: block;
+        }
+
+        .save-status-val {
+            font-size: 11.5px;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .status-unsaved {
+            color: #DC2626;
+        }
+
+        .status-saved {
+            color: #15803D;
+        }
+
+        .btn-card-save {
+            min-width: 96px;
+            height: 38px;
+            padding: 0 18px;
+            border-radius: 10px;
+            background-color: #FFC107;
+            color: #1E3264;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Baris Aksi Bawah (Hanya Tombol Kirim) */
+        .bottom-submit-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 4px;
+            padding: 4px 2px;
+        }
+
+        .btn-submit-final {
+            min-width: 130px;
+            height: 42px;
+            padding: 0 24px;
+            border-radius: 10px;
+            background-color: #1E3264;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-shell">
+
+        <!-- Header 1: Top Navbar -->
+        <header class="top-navbar">
+            <div class="brand-group">
+                <button type="button" class="hamburger-btn" onclick="openNavDrawer()"
+                    aria-label="Buka Menu Navigasi">☰</button>
+                <a href="dashboard-usher.html"
+                    style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <img src="../img/churchsync-logo.png" alt="Logo ChurchSync" class="brand-logo-img"
+                        onerror="this.style.display='none'" />
+                    <div style="display: flex; flex-direction: column;">
+                        <span class="brand-title-text">ChurchSync</span>
+                        <span class="brand-subtitle-text">ALL ABOUT OUR CHURCH</span>
+                    </div>
+                </a>
+            </div>
+            <a href="../index.html" class="role-pill" title="Ganti Peran Pengguna">
+                <span>Usher</span>
+                <span style="color: #FFC107;">⇄</span>
+            </a>
+        </header>
+
+
+        <!-- Header 2: Sticky Sub-Header Navigasi -->
+        <div class="sticky-back-bar">
+            <a href="list-usher.html" class="back-link">
+                <span>‹</span>
+                <span>Kembali ke List Laporan</span>
+            </a>
+            <span id="header-progress-badge" class="sticky-progress">0/4 Bagian Tersimpan</span>
+        </div>
+
+        <!-- Main Form Content -->
+        <main class="main-container">
+
+            <!-- Judul Halaman -->
+            <div class="page-header">
+                <h1 class="page-title">Laporan Ibadah</h1>
+                <p class="page-subtitle">Kelola Laporan Ibadah dan Angket Jemaat di sini!</p>
+            </div>
+
+            <!-- Banner Catatan Revisi dari Gembala IR -->
+            <div id="revision-banner" class="revision-alert hidden">
+                <p style="font-size: 12.5px; font-weight: 700; color: #B91C1C;">⚠ Catatan Revisi dari Gembala IR:</p>
+                <p id="revision-banner-text" style="font-size: 12.5px; color: #7F1D1D; margin-top: 3px;"></p>
+            </div>
+
+            <!-- KARTU 1: PRESENSI PELAYAN -->
+            <section id="card-ministers" class="form-card">
+                <div class="card-top-title">
+                    <span class="card-icon-box">👥</span>
+                    <h2 class="card-heading">Presensi Pelayan</h2>
+                </div>
+                <p class="card-subtext" style="margin-bottom: 10px;">Pastikan nama pelayan yang bertugas serta waktu
+                    kehadiran terisi!</p>
+
+                <div class="presensi-list-header">
+                    <span class="presensi-list-title">
+                        List Pelayan <span class="presensi-list-hint">(Ketuk jam untuk ubah)</span>
+                    </span>
+                    <span class="presensi-auto-label">Terisi otomatis</span>
+                </div>
+
+                <!-- Divisi 1: Mimbar -->
+                <div id="acc-mimbar" class="accordion-item open">
+                    <button type="button" class="accordion-header" onclick="toggleDivision('mimbar')">
+                        <span>Mimbar</span>
+                        <span id="arrow-mimbar">▲</span>
+                    </button>
+                    <div id="body-mimbar" class="accordion-body"></div>
+                </div>
+
+                <!-- Divisi 2: Helps (Operator) -->
+                <div id="acc-helps" class="accordion-item">
+                    <button type="button" class="accordion-header" onclick="toggleDivision('helps')">
+                        <span>Helps (Operator)</span>
+                        <span id="arrow-helps">▼</span>
+                    </button>
+                    <div id="body-helps" class="accordion-body"></div>
+                </div>
+
+                <!-- Divisi 3: Multimedia -->
+                <div id="acc-multimedia" class="accordion-item">
+                    <button type="button" class="accordion-header" onclick="toggleDivision('multimedia')">
+                        <span>Multimedia</span>
+                        <span id="arrow-multimedia">▼</span>
+                    </button>
+                    <div id="body-multimedia" class="accordion-body"></div>
+                </div>
+
+                <div class="card-save-footer">
+                    <div class="save-status-box">
+                        <span class="save-status-label">Status:</span>
+                        <span id="status-ministers" class="save-status-val status-unsaved">Belum tersimpan</span>
+                    </div>
+                    <button type="button" class="btn-card-save" onclick="saveSection('ministers')">Simpan</button>
+                </div>
+            </section>
+
+            <!-- KARTU 2: INFORMASI UTAMA IBADAH -->
+            <section id="card-info" class="form-card">
+                <div class="card-top-title">
+                    <span class="card-icon-box">📅</span>
+                    <h2 class="card-heading">Informasi Utama Ibadah</h2>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                    <span style="font-size: 12px; color: #64748B;">Pastikan informasi utama ibadah sudah sesuai!</span>
+                    <span style="font-size: 10.5px; color: #DC2626; font-weight: 600;">* Wajib diisi</span>
+                </div>
+
+                <div class="field-block">
+                    <div class="field-label-row">
+                        <label class="field-label" for="input-date">Tanggal Ibadah<span
+                                class="req-star">*</span></label>
+                        <span class="auto-tag">Terisi otomatis</span>
+                    </div>
+                    <input id="input-date" type="text" class="form-input" value="Minggu, 15 November 2026"
+                        oninput="markUnsaved('info')" />
+                </div>
+
+                <div class="time-range-grid">
+                    <div>
+                        <label class="field-label" style="display: block; margin-bottom: 5px;">Waktu Ibadah<span
+                                class="req-star">*</span></label>
+                        <div id="display-service-time"
+                            style="font-size: 13.5px; font-weight: 600; color: #334155; padding-top: 7px;">11:00 s/d
+                            13:00</div>
+                    </div>
+                    <div>
+                        <label class="field-label" style="display: block; margin-bottom: 5px;">Waktu Khotbah Pukul<span
+                                class="req-star">*</span></label>
+                        <div class="time-pair">
+                            <input id="input-sermon-start" type="time" class="time-input" value="11:30"
+                                onchange="markUnsaved('info')" />
+                            <span style="font-size: 11px; color: #64748B;">s/d</span>
+                            <input id="input-sermon-end" type="time" class="time-input" value="12:30"
+                                onchange="markUnsaved('info')" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-block">
+                    <label class="field-label" for="input-session"
+                        style="display: block; margin-bottom: 5px;">Ibadah<span class="req-star">*</span></label>
+                    <select id="input-session" class="form-input" onchange="markUnsaved('info')">
+                        <option value="Ibadah Raya Youth D'Botanica">Ibadah Raya Youth D'Botanica</option>
+                        <option value="Ibadah Raya Youth Kosambi">Ibadah Raya Youth Kosambi</option>
+                        <option value="Ibadah Raya Youth Kopo Mas">Ibadah Raya Youth Kopo Mas</option>
+                    </select>
+                </div>
+
+                <div class="field-block" style="margin-bottom: 0;">
+                    <label class="field-label" for="input-speaker" style="display: block; margin-bottom: 5px;">Nama
+                        Pelayan Firman<span class="req-star">*</span></label>
+                    <input id="input-speaker" type="text" class="form-input" placeholder="Masukkan nama pembicara..."
+                        value="Ps. Daniel Kurnia" oninput="markUnsaved('info')" />
+                </div>
+
+                <div class="card-save-footer">
+                    <div class="save-status-box">
+                        <span class="save-status-label">Status:</span>
+                        <span id="status-info" class="save-status-val status-unsaved">Belum tersimpan</span>
+                    </div>
+                    <button type="button" class="btn-card-save" onclick="saveSection('info')">Simpan</button>
+                </div>
+            </section>
+
+            <!-- KARTU 3: KEHADIRAN JEMAAT -->
+            <section id="card-attendance" class="form-card">
+                <div class="card-top-title">
+                    <span class="card-icon-box">👥</span>
+                    <h2 class="card-heading">Kehadiran Jemaat</h2>
+                </div>
+                <p class="card-subtext" style="margin-bottom: 4px;">Pastikan jumlah kehadiran jemaat sudah sesuai!</p>
+                <p style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 10px;">Kehadiran Pria/Wanita
+                </p>
+
+                <!-- Kotak Jemaat Keseluruhan -->
+                <div class="att-group-box">
+                    <div class="att-group-title">Jemaat Keseluruhan</div>
+                    <div class="att-row">
+                        <span class="att-label">Pria</span>
+                        <div class="stepper-box">
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('totalPria', -1)">−</button>
+                            <input id="att-totalPria" type="number" min="0" class="stepper-input" value="0"
+                                oninput="syncAttendanceInput('totalPria')" />
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('totalPria', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="att-row">
+                        <span class="att-label">Wanita</span>
+                        <div class="stepper-box">
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('totalWanita', -1)">−</button>
+                            <input id="att-totalWanita" type="number" min="0" class="stepper-input" value="0"
+                                oninput="syncAttendanceInput('totalWanita')" />
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('totalWanita', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="att-row" style="margin-top: 10px;">
+                        <span class="att-label" style="font-weight: 700;">Total</span>
+                        <span id="att-total-all" class="att-total-pill">0</span>
+                    </div>
+                </div>
+
+                <!-- Kotak Jemaat Baru -->
+                <div class="att-group-box" style="margin-bottom: 0;">
+                    <div class="att-group-title">Jemaat Baru</div>
+                    <div class="att-row">
+                        <span class="att-label">Pria</span>
+                        <div class="stepper-box">
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('baruPria', -1)">−</button>
+                            <input id="att-baruPria" type="number" min="0" class="stepper-input" value="0"
+                                oninput="syncAttendanceInput('baruPria')" />
+                            <button type="button" class="stepper-btn" onclick="stepAttendance('baruPria', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="att-row">
+                        <span class="att-label">Wanita</span>
+                        <div class="stepper-box">
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('baruWanita', -1)">−</button>
+                            <input id="att-baruWanita" type="number" min="0" class="stepper-input" value="0"
+                                oninput="syncAttendanceInput('baruWanita')" />
+                            <button type="button" class="stepper-btn"
+                                onclick="stepAttendance('baruWanita', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="att-row" style="margin-top: 10px;">
+                        <span class="att-label" style="font-weight: 700;">Total</span>
+                        <span id="att-total-baru" class="att-total-pill">0</span>
+                    </div>
+                </div>
+
+                <div class="card-save-footer">
+                    <div class="save-status-box">
+                        <span class="save-status-label">Status:</span>
+                        <span id="status-attendance" class="save-status-val status-unsaved">Belum tersimpan</span>
+                    </div>
+                    <button type="button" class="btn-card-save" onclick="saveSection('attendance')">Simpan</button>
+                </div>
+            </section>
+
+            <!-- KARTU 4: ANGKET EVALUASI -->
+            <section id="card-survey" class="form-card">
+                <div class="card-top-title">
+                    <span class="card-icon-box">📋</span>
+                    <h2 class="card-heading">Angket Evaluasi</h2>
+                </div>
+                <p class="card-subtext" style="margin-bottom: 10px;">
+                    Lima angket evaluasi ini diisi oleh lima jemaat! Skala: <strong>1</strong> (Sangat Kurang) —
+                    <strong>5</strong> (Sangat Baik).
+                </p>
+
+                <!-- Bar Rata-Rata Real-Time -->
+                <div class="survey-live-bar">
+                    <div>
+                        <span style="font-size: 12px; font-weight: 700; color: #1E3264; display: block;">Rata-Rata
+                            Evaluasi (Otomatis)</span>
+                        <span id="survey-filled-count" style="font-size: 11px; color: #64748B;">0 dari 5 informan
+                            terisi</span>
+                    </div>
+                    <span id="survey-live-avg" style="font-size: 16px; font-weight: 700; color: #1E3264;">★ 0.0 /
+                        5.0</span>
+                </div>
+
+                <p style="font-size: 13px; font-weight: 700; color: #1E293B; margin-bottom: 8px;">List Angket</p>
+
+                <!-- Container 5 Informan -->
+                <div id="informants-container"></div>
+
+                <div class="card-save-footer">
+                    <div class="save-status-box">
+                        <span class="save-status-label">Status:</span>
+                        <span id="status-survey" class="save-status-val status-unsaved">Belum tersimpan</span>
+                    </div>
+                    <button type="button" class="btn-card-save" onclick="saveSection('survey')">Simpan</button>
+                </div>
+            </section>
+
+            <!-- KARTU 5: FEEDBACK LAINNYA (OPSIONAL) -->
+            <section id="card-feedback" class="form-card">
+                <div class="card-top-title">
+                    <span class="card-icon-box">✎</span>
+                    <h2 class="card-heading">Feedback Lainnya</h2>
+                </div>
+                <p class="card-subtext">
+                    Silakan menuliskan catatan kendala teknis (audio, pencahayaan, fasilitas) atau situasi lapangan
+                    untuk ditindaklanjuti Gembala IR. <em>(Opsional)</em>
+                </p>
+
+                <textarea id="input-feedback" class="feedback-textarea"
+                    placeholder="Contoh: Pujian dan penyembahan hari ini sangat memberkati, hanya saja suara mikrofon WL sempat terdengar sedikit berdengung di awal ibadah..."
+                    oninput="markUnsaved('feedback')"></textarea>
+
+                <div class="card-save-footer">
+                    <div class="save-status-box">
+                        <span class="save-status-label">Status:</span>
+                        <span id="status-feedback" class="save-status-val status-unsaved">Belum tersimpan</span>
+                    </div>
+                    <button type="button" class="btn-card-save" onclick="saveSection('feedback')">Simpan</button>
+                </div>
+            </section>
+
+            <!-- Baris Aksi Bawah (Hanya Tombol Kirim) -->
+            <div class="bottom-submit-bar">
+                <button type="button" class="btn-submit-final" onclick="submitFullReport()">Kirim</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Drawer Menu Navigasi -->
+    <div id="nav-drawer" class="nav-drawer-backdrop hidden" onclick="closeNavDrawer()">
+        <div class="nav-drawer-container">
+            <aside class="nav-drawer-panel" onclick="event.stopPropagation()">
+                <div>
+                    <!-- Brand Header -->
+                    <div class="drawer-brand-header">
+                        <div style="display: flex; align-items: center; gap: 9px;">
+                            <img src="../img/churchsync-logo.png" alt="Logo ChurchSync" width="32" height="32"
+                                style="object-fit: contain;" onerror="this.style.display='none'" />
+                            <div>
+                                <div
+                                    style="font-family: Georgia, serif; font-size: 15.5px; font-weight: 700; color: #FFC107; line-height: 1.1;">
+                                    ChurchSync</div>
+                                <div
+                                    style="font-size: 8px; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; opacity: 0.9; margin-top: 2px;">
+                                    ALL ABOUT OUR CHURCH</div>
+                            </div>
+                        </div>
+                        <button type="button" class="drawer-close-btn" onclick="closeNavDrawer()"
+                            aria-label="Tutup Menu">✕</button>
+                    </div>
+
+                    <!-- Daftar Menu (Pindahkan class 'active' sesuai halaman) -->
+                    <nav class="drawer-nav-list">
+                        <a href="dashboard-usher.html" class="drawer-link active">Dashboard</a>
+                        <a href="list-usher.html" class="drawer-link">List Laporan Ibadah</a>
+                    </nav>
+                </div>
+
+                <!-- Tombol Logout -->
+                <div class="drawer-footer">
+                    <a href="../index.html" class="drawer-logout-btn">
+                        <span style="color: #FF8A80; font-size: 15px;">⏻</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Jam Kedatangan Pelayan -->
+    <div id="edit-time-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <h4 style="font-size: 16px; font-weight: 700; color: #1E3264; margin-bottom: 4px;">Ubah Jam Kedatangan</h4>
+            <p id="edit-time-minister-name" style="font-size: 12.5px; color: #64748B; margin-bottom: 14px;"></p>
+
+            <label for="edit-time-input"
+                style="font-size: 12.5px; font-weight: 700; color: #1E293B; display: block; margin-bottom: 6px;">
+                Waktu Kedatangan (WIB)
+            </label>
+            <input id="edit-time-input" type="time" class="form-input"
+                style="font-size: 15px; font-weight: 700; margin-bottom: 16px;" />
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" onclick="closeEditTimeModal()"
+                    style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-weight: 700; cursor: pointer;">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmEditTime()"
+                    style="flex: 1; height: 40px; border-radius: 10px; border: none; background: #FFC107; color: #1E3264; font-weight: 700; cursor: pointer;">
+                    Simpan Jam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'churchsync_report_v1';
+
+        const DIVISION_ROLES = {
+            mimbar: ['WL', 'Singer', 'Pemusik', 'Penari'],
+            helps: ['Operator Sound', 'Lighting', 'Floor Director'],
+            multimedia: ['Slide / LCD', 'Kameramen', 'Live Streaming']
+        };
+
+        const SURVEY_QUESTIONS = [
+            'Saudara memahami intisari khotbah hari ini',
+            'Khotbah mengingatkan sesuatu yang salah dalam hidup saudara',
+            'Khotbah membukakan suatu kebenaran yang baru dalam hidup saudara',
+            'Saudara menikmati pujian dan penyembahan',
+            'Suasana keseluruhan acara ibadah menurut saudara'
+        ];
+
+        function openNavDrawer() {
+            document.getElementById('nav-drawer').classList.remove('hidden');
+        }
+
+        function closeNavDrawer() {
+            document.getElementById('nav-drawer').classList.add('hidden');
+        }
+
+        function createDefaultData() {
+            return {
+                status: 'belum',
+                revisionNote: '',
+                date: 'Minggu, 15 November 2026',
+                serviceTime: '11:00 s/d 13:00',
+                sermonStart: '11:30',
+                sermonEnd: '12:30',
+                session: "Ibadah Raya Youth D'Botanica",
+                speaker: 'Ps. Daniel Kurnia',
+                ministers: [
+                    { id: 'm1', division: 'mimbar', role: 'WL', name: 'Christian', checkIn: '' },
+                    { id: 'm2', division: 'mimbar', role: 'Singer', name: 'Gabriella', checkIn: '' },
+                    { id: 'm3', division: 'mimbar', role: 'Singer', name: 'Stephanie', checkIn: '' },
+                    { id: 'm4', division: 'mimbar', role: 'Pemusik', name: 'Joshua', checkIn: '' },
+                    { id: 'm5', division: 'mimbar', role: 'Pemusik', name: 'Matthew', checkIn: '' },
+                    { id: 'm6', division: 'mimbar', role: 'Pemusik', name: 'Valerie', checkIn: '' },
+                    { id: 'h1', division: 'helps', role: 'Operator Sound', name: 'Kevin', checkIn: '' },
+                    { id: 'h2', division: 'helps', role: 'Lighting', name: 'Samuel', checkIn: '' },
+                    { id: 'mm1', division: 'multimedia', role: 'Slide / LCD', name: 'Michelle', checkIn: '' },
+                    { id: 'mm2', division: 'multimedia', role: 'Kameramen', name: 'Daniel', checkIn: '' }
+                ],
+                attendance: {
+                    totalPria: 0,
+                    totalWanita: 0,
+                    baruPria: 0,
+                    baruWanita: 0
+                },
+                survey: {
+                    informants: [
+                        { id: 1, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 2, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 3, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 4, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 5, locked: false, scores: [0, 0, 0, 0, 0] }
+                    ]
+                },
+                feedback: '',
+                savedSections: {
+                    ministers: false,
+                    info: false,
+                    attendance: false,
+                    survey: false,
+                    feedback: false
+                }
+            };
+        }
+
+        let reportData = loadReportData();
+        let editingMinisterId = null;
+        let addingDivisionKey = null;
+        let activeInformantId = 1;
+
+        function loadReportData() {
+            const base = createDefaultData();
+            let parsed = null;
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) parsed = JSON.parse(raw);
+            } catch (e) {
+                parsed = null;
+            }
+
+            const merged = parsed ? {
+                ...base,
+                ...parsed,
+                attendance: { ...base.attendance, ...(parsed.attendance || {}) },
+                ministers: Array.isArray(parsed.ministers) && parsed.ministers.length ? parsed.ministers : base.ministers,
+                survey: parsed.survey && Array.isArray(parsed.survey.informants) ? parsed.survey : base.survey,
+                savedSections: { ...base.savedSections, ...(parsed.savedSections || {}) }
+            } : base;
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            return merged;
+        }
+
+        function persistData() {
+            const s = reportData.savedSections;
+            const requiredSavedCount = [s.ministers, s.info, s.attendance, s.survey].filter(Boolean).length;
+
+            document.getElementById('header-progress-badge').textContent = `${requiredSavedCount}/4 Bagian Tersimpan`;
+
+            if (reportData.status !== 'revisi' && reportData.status !== 'terkirim' && reportData.status !== 'disetujui') {
+                if (requiredSavedCount === 4) {
+                    reportData.status = 'sudah_diisi';
+                } else if (requiredSavedCount > 0 || hasAnyInteraction()) {
+                    reportData.status = 'belum_selesai';
+                } else {
+                    reportData.status = 'belum';
+                }
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(reportData));
+        }
+
+        function hasAnyInteraction() {
+            const anyCheckIn = reportData.ministers.some(m => m.checkIn !== '');
+            const anyAtt = (reportData.attendance.totalPria + reportData.attendance.totalWanita) > 0;
+            const anySurvey = reportData.survey.informants.some(inf => inf.scores.some(sc => sc > 0));
+            const anyFeedback = reportData.feedback.trim().length > 0;
+            return anyCheckIn || anyAtt || anySurvey || anyFeedback;
+        }
+
+        /* 1. PRESENSI PELAYAN */
+        function toggleDivision(divKey) {
+            const acc = document.getElementById(`acc-${divKey}`);
+            const arrow = document.getElementById(`arrow-${divKey}`);
+            const isOpen = acc.classList.toggle('open');
+            arrow.textContent = isOpen ? '▲' : '▼';
+        }
+
+        function renderMinisters() {
+            ['mimbar', 'helps', 'multimedia'].forEach(divKey => {
+                const container = document.getElementById(`body-${divKey}`);
+                const list = reportData.ministers.filter(m => m.division === divKey);
+
+                const presetRoles = DIVISION_ROLES[divKey] || [];
+                const activeRoles = [...new Set([...presetRoles, ...list.map(m => m.role)])];
+                let html = '';
+
+                activeRoles.forEach(role => {
+                    const members = list.filter(m => m.role === role);
+                    if (members.length === 0) return;
+
+                    html += `<div class="role-subheading">${role}</div>`;
+                    members.forEach(m => {
+                        const actionBtn = m.checkIn
+                            ? `<button type="button" class="btn-checked-time" onclick="openEditTimeModal('${m.id}')" title="Ketuk jam untuk ubah">${m.checkIn} ✎</button>`
+                            : `<button type="button" class="btn-checkin" onclick="checkInMinister('${m.id}')">Check In</button>`;
+
+                        html += `
+              <div class="minister-row">
+                <input
+                  type="text"
+                  class="minister-name-input"
+                  value="${m.name}"
+                  onchange="updateMinisterName('${m.id}', this.value)"
+                  aria-label="Nama ${m.role}"
+                />
+                ${actionBtn}
+                <button type="button" class="btn-remove-row" onclick="removeMinister('${m.id}')" title="Hapus pelayan">✕</button>
+              </div>
+            `;
+                    });
+                });
+
+                if (addingDivisionKey === divKey) {
+                    html += `
+            <div class="add-minister-box">
+              <div class="add-minister-inputs">
+                <select id="new-role-${divKey}">
+                  ${presetRoles.map(r => `<option value="${r}">${r}</option>`).join('')}
+                </select>
+                <input type="text" id="new-name-${divKey}" placeholder="Nama pelayan..." />
+              </div>
+              <div class="add-minister-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAddMinisterBox()">Batal</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="confirmAddMinister('${divKey}')">Tambah</button>
+              </div>
+            </div>
+          `;
+                }
+
+                html += `<button type="button" class="btn-add-minister" onclick="openAddMinisterBox('${divKey}')">+ Tambah Pelayan Lainnya</button>`;
+                container.innerHTML = html;
+            });
+        }
+
+        function getCurrentHHMM() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${hh}:${mm}`;
+        }
+
+        function checkInMinister(id) {
+            const m = reportData.ministers.find(item => item.id === id);
+            if (!m) return;
+            m.checkIn = getCurrentHHMM();
+            markUnsaved('ministers');
+            renderMinisters();
+            persistData();
+        }
+
+        function openEditTimeModal(id) {
+            const m = reportData.ministers.find(item => item.id === id);
+            if (!m) return;
+            editingMinisterId = id;
+            document.getElementById('edit-time-minister-name').textContent = `${m.name} (${m.role})`;
+            document.getElementById('edit-time-input').value = m.checkIn || '09:00';
+            document.getElementById('edit-time-modal').classList.remove('hidden');
+        }
+
+        function closeEditTimeModal() {
+            editingMinisterId = null;
+            document.getElementById('edit-time-modal').classList.add('hidden');
+        }
+
+        function confirmEditTime() {
+            if (!editingMinisterId) return;
+            const newVal = document.getElementById('edit-time-input').value;
+            const m = reportData.ministers.find(item => item.id === editingMinisterId);
+            if (m && newVal) {
+                m.checkIn = newVal;
+                markUnsaved('ministers');
+                renderMinisters();
+                persistData();
+            }
+            closeEditTimeModal();
+        }
+
+        function updateMinisterName(id, newName) {
+            const m = reportData.ministers.find(item => item.id === id);
+            if (m) {
+                m.name = newName.trim() || 'Pelayan Tambahan';
+                markUnsaved('ministers');
+                persistData();
+            }
+        }
+
+        function openAddMinisterBox(division) {
+            addingDivisionKey = division;
+            renderMinisters();
+            document.getElementById(`new-name-${division}`)?.focus();
+        }
+
+        function closeAddMinisterBox() {
+            addingDivisionKey = null;
+            renderMinisters();
+        }
+
+        function confirmAddMinister(division) {
+            const roleSelect = document.getElementById(`new-role-${division}`);
+            const nameInput = document.getElementById(`new-name-${division}`);
+            const nameVal = nameInput?.value.trim();
+
+            if (!nameVal) {
+                nameInput?.focus();
+                return;
+            }
+
+            reportData.ministers.push({
+                id: 'custom_' + Date.now(),
+                division,
+                role: roleSelect.value,
+                name: nameVal,
+                checkIn: ''
+            });
+
+            addingDivisionKey = null;
+            markUnsaved('ministers');
+            renderMinisters();
+            persistData();
+        }
+
+        function removeMinister(id) {
+            reportData.ministers = reportData.ministers.filter(m => m.id !== id);
+            markUnsaved('ministers');
+            renderMinisters();
+            persistData();
+        }
+
+        /* 2. KEHADIRAN JEMAAT */
+        function renderAttendance() {
+            const a = reportData.attendance;
+            document.getElementById('att-totalPria').value = a.totalPria;
+            document.getElementById('att-totalWanita').value = a.totalWanita;
+            document.getElementById('att-baruPria').value = a.baruPria;
+            document.getElementById('att-baruWanita').value = a.baruWanita;
+
+            document.getElementById('att-total-all').textContent = (a.totalPria || 0) + (a.totalWanita || 0);
+            document.getElementById('att-total-baru').textContent = (a.baruPria || 0) + (a.baruWanita || 0);
+        }
+
+        function stepAttendance(field, delta) {
+            const current = parseInt(reportData.attendance[field], 10) || 0;
+            reportData.attendance[field] = Math.max(0, current + delta);
+            markUnsaved('attendance');
+            renderAttendance();
+            persistData();
+        }
+
+        function syncAttendanceInput(field) {
+            const rawVal = parseInt(document.getElementById(`att-${field}`).value, 10);
+            reportData.attendance[field] = isNaN(rawVal) || rawVal < 0 ? 0 : rawVal;
+            markUnsaved('attendance');
+            renderAttendance();
+            persistData();
+        }
+
+        /* 3. ANGKET EVALUASI */
+        function renderSurvey() {
+            const container = document.getElementById('informants-container');
+            let html = '';
+
+            reportData.survey.informants.forEach(inf => {
+                const isOpen = activeInformantId === inf.id;
+                const filledCount = inf.scores.filter(s => s > 0).length;
+                const headerBadge = inf.locked
+                    ? `<span class="lock-badge">Terkunci ✓</span>`
+                    : `<span style="font-size: 11px; color: #64748B;">${filledCount}/5 soal</span>`;
+
+                html += `
+          <div class="informant-acc">
+            <button type="button" class="informant-header ${inf.locked ? 'is-locked' : ''}" onclick="toggleInformant(${inf.id})">
+              <span>Informan ${inf.id}</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                ${headerBadge}
+                <span>${isOpen ? '▲' : '▼'}</span>
+              </div>
+            </button>
+            <div class="informant-body ${isOpen ? '' : 'hidden'}">
+        `;
+
+                SURVEY_QUESTIONS.forEach((qText, qIdx) => {
+                    const currentScore = inf.scores[qIdx];
+                    html += `
+            <div class="survey-q-block">
+              <p class="survey-q-text">${qText}</p>
+              <div class="likert-row">
+                ${[1, 2, 3, 4, 5].map(num => `
+                  <button
+                    type="button"
+                    class="likert-circle ${currentScore === num ? 'selected' : ''}"
+                    ${inf.locked ? 'disabled' : ''}
+                    onclick="setSurveyScore(${inf.id}, ${qIdx}, ${num})"
+                  >${num}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+                });
+
+                if (!inf.locked) {
+                    html += `
+            <button type="button" class="btn-lock-informant" onclick="lockInformant(${inf.id})">
+              Simpan &amp; Kunci Jawaban Informan ${inf.id}
+            </button>
+          `;
+                } else {
+                    html += `
+            <button type="button" class="btn-unlock-informant" onclick="unlockInformant(${inf.id})">
+              🔒 Jawaban Terkunci (Ketuk untuk Buka Kunci)
+            </button>
+          `;
+                }
+
+                html += `</div></div>`;
+            });
+
+            container.innerHTML = html;
+            updateSurveyLiveSummary();
+        }
+
+        function toggleInformant(id) {
+            activeInformantId = activeInformantId === id ? null : id;
+            renderSurvey();
+        }
+
+        function setSurveyScore(informantId, qIdx, score) {
+            const inf = reportData.survey.informants.find(i => i.id === informantId);
+            if (!inf || inf.locked) return;
+            inf.scores[qIdx] = score;
+            markUnsaved('survey');
+            renderSurvey();
+            persistData();
+        }
+
+        function lockInformant(informantId) {
+            const inf = reportData.survey.informants.find(i => i.id === informantId);
+            if (!inf) return;
+            inf.locked = true;
+            markUnsaved('survey');
+
+            const nextInf = reportData.survey.informants.find(i => !i.locked);
+            activeInformantId = nextInf ? nextInf.id : null;
+
+            renderSurvey();
+            persistData();
+        }
+
+        function unlockInformant(informantId) {
+            const inf = reportData.survey.informants.find(i => i.id === informantId);
+            if (!inf) return;
+            const ok = confirm(`Buka kunci jawaban Informan ${informantId}? Pastikan hanya dibuka oleh Usher apabila diperlukan perbaikan.`);
+            if (!ok) return;
+            inf.locked = false;
+            markUnsaved('survey');
+            renderSurvey();
+            persistData();
+        }
+
+        function updateSurveyLiveSummary() {
+            let sum = 0;
+            let scoreCount = 0;
+            let completeInformants = 0;
+
+            reportData.survey.informants.forEach(inf => {
+                if (inf.scores.every(s => s > 0)) completeInformants++;
+                inf.scores.forEach(s => {
+                    if (s > 0) {
+                        sum += s;
+                        scoreCount++;
+                    }
+                });
+            });
+
+            const avg = scoreCount > 0 ? (sum / scoreCount).toFixed(1) : '0.0';
+            document.getElementById('survey-live-avg').textContent = `★ ${avg} / 5.0`;
+            document.getElementById('survey-filled-count').textContent = `${completeInformants} dari 5 informan terisi`;
+        }
+
+        /* 4. SIMPAN PER BAGIAN (BEBAS SIMPAN PROGRESS APA ADANYA) */
+        function updateSectionFooterUI(sectionKey) {
+            const el = document.getElementById(`status-${sectionKey}`);
+            if (!el) return;
+            if (reportData.savedSections[sectionKey]) {
+                el.textContent = 'Tersimpan';
+                el.className = 'save-status-val status-saved';
+            } else {
+                el.textContent = 'Belum tersimpan';
+                el.className = 'save-status-val status-unsaved';
+            }
+        }
+
+        function markUnsaved(sectionKey) {
+            reportData.savedSections[sectionKey] = false;
+            updateSectionFooterUI(sectionKey);
+            if (sectionKey === 'feedback') {
+                reportData.feedback = document.getElementById('input-feedback').value;
+                persistData();
+            }
+        }
+
+        function saveSection(sectionKey) {
+            if (sectionKey === 'info') {
+                reportData.date = document.getElementById('input-date').value.trim();
+                reportData.speaker = document.getElementById('input-speaker').value.trim();
+                reportData.session = document.getElementById('input-session').value;
+                reportData.sermonStart = document.getElementById('input-sermon-start').value;
+                reportData.sermonEnd = document.getElementById('input-sermon-end').value;
+            } else if (sectionKey === 'survey') {
+                reportData.survey.informants.forEach(inf => {
+                    if (inf.scores.some(s => s > 0)) {
+                        inf.locked = true;
+                    }
+                });
+                const nextUnlocked = reportData.survey.informants.find(i => !i.locked);
+                activeInformantId = nextUnlocked ? nextUnlocked.id : null;
+                renderSurvey();
+            } else if (sectionKey === 'feedback') {
+                reportData.feedback = document.getElementById('input-feedback').value.trim();
+            }
+
+            reportData.savedSections[sectionKey] = true;
+            updateSectionFooterUI(sectionKey);
+            persistData();
+        }
+
+        /* 5. VALIDASI KELENGKAPAN SAAT KIRIM FINAL */
+        function submitFullReport() {
+            const s = reportData.savedSections;
+            const checkedCount = reportData.ministers.filter(m => m.checkIn !== '').length;
+            const totalJemaat = (reportData.attendance.totalPria || 0) + (reportData.attendance.totalWanita || 0);
+            const allSurveyFilled = reportData.survey.informants.every(inf => inf.scores.every(sc => sc > 0));
+
+            if (!s.ministers || checkedCount === 0) {
+                alert('Pastikan minimal 1 pelayan sudah Check In dan klik Simpan pada bagian "Presensi Pelayan".');
+                document.getElementById('card-ministers').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            if (!s.info || !reportData.date || !reportData.speaker || !reportData.sermonStart || !reportData.sermonEnd) {
+                alert('Lengkapi seluruh kolom wajib (*) dan klik Simpan pada bagian "Informasi Utama Ibadah".');
+                document.getElementById('card-info').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            if (!s.attendance || totalJemaat === 0) {
+                alert('Masukkan jumlah kehadiran jemaat dan klik Simpan pada bagian "Kehadiran Jemaat".');
+                document.getElementById('card-attendance').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            if (!s.survey || !allSurveyFilled) {
+                alert('Lengkapi kelima angket evaluasi jemaat dan klik Simpan pada bagian "Angket Evaluasi" sebelum mengirim laporan.');
+                document.getElementById('card-survey').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            reportData.survey.informants.forEach(inf => { inf.locked = true; });
+            reportData.feedback = document.getElementById('input-feedback').value.trim();
+            reportData.status = 'terkirim';
+            reportData.revisionNote = '';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(reportData));
+
+            window.location.href = 'dashboard-usher.html?submitted=1';
+        }
+
+        function initPage() {
+            const revBanner = document.getElementById('revision-banner');
+            if (reportData.status === 'revisi') {
+                revBanner.classList.remove('hidden');
+                document.getElementById('revision-banner-text').textContent =
+                    reportData.revisionNote || 'Cek ulang jumlah jemaat wanita dan pastikan seluruh data sesuai.';
+            } else {
+                revBanner.classList.add('hidden');
+            }
+
+            document.getElementById('input-date').value = reportData.date;
+            document.getElementById('display-service-time').textContent = reportData.serviceTime || '11:00 s/d 13:00';
+            document.getElementById('input-sermon-start').value = reportData.sermonStart;
+            document.getElementById('input-sermon-end').value = reportData.sermonEnd;
+            document.getElementById('input-session').value = reportData.session;
+            document.getElementById('input-speaker').value = reportData.speaker;
+            document.getElementById('input-feedback').value = reportData.feedback || '';
+
+            const firstUnlocked = reportData.survey.informants.find(i => !i.locked);
+            activeInformantId = firstUnlocked ? firstUnlocked.id : null;
+
+            renderMinisters();
+            renderAttendance();
+            renderSurvey();
+
+            ['ministers', 'info', 'attendance', 'survey', 'feedback'].forEach(updateSectionFooterUI);
+            const s = reportData.savedSections;
+            const count = [s.ministers, s.info, s.attendance, s.survey].filter(Boolean).length;
+            document.getElementById('header-progress-badge').textContent = `${count}/4 Bagian Tersimpan`;
+        }
+
+        initPage();
+    </script>
+</body>
+
+</html>

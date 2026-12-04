@@ -1,0 +1,1210 @@
+/* ==========================================================================
+   ChurchSync — Mobile-First Stylesheet (393px Viewport)
+   Modul Pelaporan Ibadah (Peran: Usher & Gembala IR)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* 1. DESIGN TOKENS (PALET WARNA & VARIABEL) */
+:root {
+  /* Warna Identitas Utama */
+  --primary-blue: #1E3264;
+  --primary-blue-hover: #16254B;
+  --primary-yellow: #FFC107;
+  --primary-yellow-hover: #E5AD06;
+
+  /* Latar Belakang & Permukaan */
+  --bg-desktop: #CBD5E1;
+  --bg-canvas: #EEF2F6;
+  --card-bg: #FFFFFF;
+  --surface-muted: #F8FAFC;
+  --surface-subtle: #F1F5F9;
+
+  /* Warna Teks */
+  --text-primary: #1E293B;
+  --text-muted: #64748B;
+  --text-light: #FFFFFF;
+
+  /* Garis & Pembatas */
+  --border-slate: #CBD5E1;
+  --border-light: #E2E8F0;
+
+  /* Warna Semantik Status (Aturan 3 Status) */
+  --success-text: #15803D;
+  --success-green: #16A34A;
+  --success-bg: #DCFCE7;
+
+  --warning-text: #92400E;
+  --warning-bg: #FEF3C7;
+
+  --danger-red: #DC2626;
+  --danger-bg: #FEE2E2;
+  --danger-border: #FCA5A5;
+
+  --neutral-text: #64748B;
+  --neutral-bg: #E2E8F0;
+
+  /* Radius & Bayangan */
+  --radius-card: 16px;
+  --radius-md: 12px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 3px rgba(30, 50, 100, 0.06);
+  --shadow-sticky: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* 2. RESET & BASE TYPOGRAPHY */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-desktop);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 3. KERANGKA LAYAR MOBILE (393px FRAME) */
+.mobile-shell {
+  width: 100%;
+  max-width: 393px;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.main-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 40px;
+}
+
+/* 4. TOP NAVBAR & STICKY NAVIGATION BAR */
+.top-navbar {
+  width: 100%;
+  height: 56px;
+  background-color: var(--primary-blue);
+  color: var(--text-light);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo di Top Navbar (dashboard-usher, form-usher, dll.) */
+.brand-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-yellow);
+  letter-spacing: 0.2px;
+}
+
+/* Logo Utama di Halaman Depan (index.html) */
+.brand-logo-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-yellow);
+  line-height: 1.15;
+}
+
+.brand-logo-img {
+  width: 32px !important;
+  height: 32px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-title-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFC107;
+  line-height: 1.1;
+}
+
+.brand-subtitle-text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+  padding: 5px 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.role-pill:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Sticky Sub-Header (< Kembali ke Dashboard) */
+.sticky-back-bar {
+  width: 100%;
+  height: 46px;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 56px;
+  z-index: 25;
+  box-shadow: var(--shadow-sticky);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sticky-progress {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* 5. SKALA TIPOGRAFI */
+.page-header {
+  margin-bottom: 2px;
+}
+
+.page-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  line-height: 1.3;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.required-hint {
+  font-size: 12px;
+  color: var(--danger-red);
+  font-weight: 500;
+}
+
+.required-star {
+  color: var(--danger-red);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+/* 6. KOMPONEN KARTU (CARD SYSTEM) */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-hero {
+  background-color: var(--primary-blue);
+  color: var(--text-light);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(30, 50, 100, 0.18);
+}
+
+.card-hero .hero-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-top: 8px;
+}
+
+.card-hero .hero-meta {
+  font-size: 12px;
+  color: #CBD5E1;
+  margin-top: 2px;
+  margin-bottom: 14px;
+}
+
+.card-revision {
+  background-color: #FEF2F2;
+  border: 1px solid var(--danger-border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.card-revision-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--danger-red);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.card-revision-text {
+  font-size: 13px;
+  color: #7F1D1D;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+/* Footer di dalam kartu Form (Status + Tombol Simpan) */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.save-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.25;
+}
+
+.save-status.saved {
+  color: var(--success-text);
+}
+
+.save-status.unsaved {
+  color: var(--danger-red);
+}
+
+/* 7. SISTEM TOMBOL (3 GAYA UTAMA) */
+.btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* 1. Aksi Utama (Solid Navy) */
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: var(--text-light);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+/* 2. Aksi Draft / Simpan / CTA Hero (Solid Gold) */
+.btn-accent {
+  background-color: var(--primary-yellow);
+  color: var(--text-primary);
+}
+
+.btn-accent:hover {
+  background-color: var(--primary-yellow-hover);
+}
+
+/* 3. Aksi Sekunder (Outline Navy) */
+.btn-outline {
+  background-color: var(--card-bg);
+  color: var(--primary-blue);
+  border: 1.5px solid var(--primary-blue);
+}
+
+.btn-outline:hover {
+  background-color: var(--surface-muted);
+}
+
+/* Aksi Berbahaya / Revisi */
+.btn-danger {
+  background-color: var(--danger-red);
+  color: var(--text-light);
+}
+
+.btn-danger-outline {
+  background-color: #FEF2F2;
+  color: var(--danger-red);
+  border: 1.5px solid var(--danger-red);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.btn-group-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 8. BADGE STATUS PASIF (PILL TANPA GARIS TEPI) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge-warning {
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-red);
+}
+
+.badge-neutral {
+  background-color: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+
+/* 9. FORM INPUTS (ANTI AUTO-ZOOM iOS >= 16px) */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: -2px;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-btn);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(30, 50, 100, 0.1);
+}
+
+.form-control[readonly],
+.form-readonly {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-color: var(--border-light);
+}
+
+textarea.form-control {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.time-range-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 10. TALLY COUNTER (- / + KEHADIRAN JEMAAT) */
+.stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.stepper-row:last-of-type {
+  border-bottom: none;
+}
+
+.stepper-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stepper-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-slate);
+  background-color: var(--surface-muted);
+  color: var(--primary-blue);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.stepper-btn:active {
+  background-color: var(--primary-blue);
+  color: var(--text-light);
+}
+
+.stepper-value {
+  min-width: 44px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.auto-total-strip {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auto-total-strip span:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.auto-total-strip span:last-child {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 11. ACCORDION & PRESENSI PELAYAN (CHECK-IN) */
+.presensi-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.presensi-list-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+.presensi-list-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.presensi-auto-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.accordion-item {
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 10px;
+  background-color: var(--card-bg);
+}
+
+.accordion-item:last-child {
+  margin-bottom: 0;
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--card-bg);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  cursor: pointer;
+  text-align: left;
+}
+
+.accordion-item.open .accordion-header {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.accordion-body {
+  padding: 12px;
+  display: none;
+}
+
+.accordion-item.open .accordion-body {
+  display: block;
+}
+
+.role-subheading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  background-color: var(--neutral-bg);
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.role-subheading:first-child {
+  margin-top: 0;
+}
+
+.minister-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.minister-name-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-pill);
+  outline: none;
+}
+
+.minister-name-input:focus {
+  border-color: var(--primary-blue);
+}
+
+.btn-checkin {
+  width: 96px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--primary-blue);
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.btn-checkin:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+.btn-checked-time {
+  width: 96px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #86EFAC;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.time-edit-input {
+  width: 96px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--success-text);
+  background-color: #F0FDF4;
+  color: var(--success-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Jarak aman agar tidak salah pencet hapus */
+.btn-remove-row {
+  width: 28px;
+  height: 38px;
+  margin-left: 2px;
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-remove-row:hover {
+  color: var(--danger-red);
+}
+
+/* Tombol + Tambah Pelayan Lainnya (Paling bawah sebelum accordion berikutnya) */
+.btn-add-minister {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--border-slate);
+  background-color: var(--surface-muted);
+  color: var(--primary-blue);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-add-minister:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--primary-blue);
+}
+
+.add-minister-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-minister-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.add-minister-inputs select,
+.add-minister-inputs input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-slate);
+  background-color: var(--card-bg);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.add-minister-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 12. SKALA ANGKET JEMAAT & EVALUASI GEMBALA IR */
+.question-block {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.question-block:last-child {
+  border-bottom: none;
+}
+
+.question-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scale-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-slate);
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+}
+
+.scale-btn.active {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: var(--text-light);
+}
+
+.na-pill-btn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-slate);
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.na-pill-btn.active {
+  background-color: var(--text-muted);
+  border-color: var(--text-muted);
+  color: var(--text-light);
+}
+
+/* Kondisi Terkunci Informan Angket (Hasil Revisi Testing 1) */
+.informant-locked-box {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* 13. KOMPONEN READ-ONLY GEMBALA IR & GRAFIK TREN */
+.stat-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-box {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.stat-box-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.stat-box-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-box-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.readonly-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--surface-subtle);
+  font-size: 14px;
+}
+
+.readonly-list-row:last-child {
+  border-bottom: none;
+}
+
+.time-chip {
+  background-color: var(--surface-subtle);
+  color: var(--primary-blue);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.quote-box {
+  background-color: var(--surface-muted);
+  border-left: 3px solid var(--primary-blue);
+  border-radius: 0 10px 10px 0;
+  padding: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Grafik Batang Sederhana Dashboard Gembala IR */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 130px;
+  padding-top: 20px;
+  border-bottom: 1px solid var(--border-slate);
+  gap: 12px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bar-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bar-rect {
+  width: 32px;
+  background-color: var(--border-slate);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-rect.latest {
+  background-color: var(--primary-blue);
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 6px;
+  gap: 12px;
+}
+
+.bar-labels span {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* 14. TOAST & MODAL OVERLAY */
+.toast-banner {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-green);
+  color: var(--success-text);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 361px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.2);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.nav-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  backdrop-filter: blur(1px);
+}
+
+.nav-drawer-container {
+  width: 100%;
+  max-width: 393px;
+  height: 100%;
+  display: flex;
+}
+
+.nav-drawer-panel {
+  width: 260px;
+  height: 100%;
+  background-color: #1E3264;
+  padding: 20px 0 22px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 6px 0 24px rgba(15, 23, 42, 0.32);
+}
+
+.drawer-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 18px 20px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.drawer-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #CBD5E1;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.drawer-close-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.drawer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 18px;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px 12px 22px;
+  border-radius: 0 999px 999px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.drawer-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.drawer-link:active {
+  background-color: rgba(255, 193, 7, 0.25);
+  transform: scale(0.98);
+}
+
+.drawer-link.active {
+  background-color: #FFC107;
+  color: #1E3264;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.drawer-link.active:hover {
+  background-color: #FFCA28;
+  color: #1E3264;
+}
+
+.drawer-footer {
+  padding: 16px 20px 0 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.drawer-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  background-color: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.drawer-logout-btn:hover {
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.drawer-logout-btn:active {
+  background-color: #B91C1C;
+  transform: scale(0.98);
+}

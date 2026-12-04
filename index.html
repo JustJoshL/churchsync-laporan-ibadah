@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="KP Joshua Lewi (2473018)" />
+    <title>ChurchSync — Pilih Peran Pengguna</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <div class="mobile-shell" style="justify-content: space-between;">
+
+        <div>
+            <!-- Header Brand -->
+            <div
+                style="background-color: var(--primary-blue); color: var(--text-light); padding: 36px 20px 28px; border-radius: 0 0 24px 24px; box-shadow: 0 4px 12px rgba(30, 50, 100, 0.18);">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+                    <img src="img/churchsync-logo.png" alt="Logo ChurchSync"
+                        style="width: 46px; height: 46px; object-fit: contain;" onerror="this.style.display='none'" />
+                    <div>
+                        <h1 class="brand-logo-title">ChurchSync</h1>
+                        <p class="brand-subtitle-text">ALL ABOUT OUR CHURCH</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilihan Peran -->
+            <div class="main-container" style="padding-top: 20px;">
+                <div class="page-header">
+                    <h2 class="page-title">Masuk Sebagai</h2>
+                    <p class="page-subtitle">Pilih peran pelayanan untuk memulai sesi pelaporan atau validasi.</p>
+                </div>
+
+                <!-- Kartu Peran Usher -->
+                <a href="usher/dashboard-usher.html" class="card"
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 12px; background-color: var(--primary-blue); color: var(--primary-yellow); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0;">
+                            U
+                        </div>
+                        <div>
+                            <span class="badge badge-warning" style="margin-bottom: 6px;">Operasional Lapangan</span>
+                            <h3 style="font-size: 15px; font-weight: 700; color: var(--text-primary);">Tim Usher</h3>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                Check-in pelayan, hitung jemaat, &amp; input angket
+                            </p>
+                        </div>
+                    </div>
+                    <span style="font-size: 18px; font-weight: 700; color: var(--primary-blue);">›</span>
+                </a>
+
+                <!-- Kartu Peran Gembala IR -->
+                <a href="gembala/dashboard-gembala.html" class="card"
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 12px; background-color: var(--primary-yellow); color: var(--primary-blue); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0;">
+                            GIR
+                        </div>
+                        <div>
+                            <span class="badge badge-success" style="margin-bottom: 6px;">Validator &amp;
+                                Evaluasi</span>
+                            <h3 style="font-size: 15px; font-weight: 700; color: var(--text-primary);">Gembala / Ketua
+                                IR</h3>
+                            <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                                Isi evaluasi IR, tindak lanjut, &amp; validasi laporan
+                            </p>
+                        </div>
+                    </div>
+                    <span style="font-size: 18px; font-weight: 700; color: var(--primary-blue);">›</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Panel Kontrol Simulasi Pengujian -->
+        <div style="padding: 16px;">
+            <div class="card" style="background-color: var(--surface-muted); padding: 14px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span
+                        style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
+                        Kontrol Simulasi Testing
+                    </span>
+                    <span id="current-state-badge" class="badge badge-neutral">Status: Belum Diisi</span>
+                </div>
+
+                <div class="btn-group-2">
+                    <button type="button" onclick="resetDemoData()" class="btn btn-outline btn-sm">
+                        Reset Awal
+                    </button>
+                    <button type="button" onclick="simulateRevisionState()" class="btn btn-danger-outline btn-sm">
+                        Tes Mode Revisi
+                    </button>
+                </div>
+
+                <p id="sim-toast" class="save-status saved hidden" style="margin-top: 8px;"></p>
+            </div>
+        </div>
+
+        <p style="font-size: 11px; color: #64748B; text-align: center; line-height: 1.45; margin-top: 14px;">
+            <strong>Mode Simulasi Purwarupa:</strong> Pemilih peran disediakan untuk keperluan pengujian alur kerja.
+            Pada sistem produksi ChurchSync, peran terdeteksi otomatis setelah pengguna masuk menggunakan akun
+            masing-masing.
+        </p>
+
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'churchsync_report_v1';
+
+        function getDefaultState() {
+            return {
+                status: 'belum', // 'belum' | 'belum_selesai' | 'sudah_diisi' | 'terkirim' | 'revisi' | 'disetujui'
+                revisionNote: '',
+                date: 'Minggu, 15 November 2026',
+                serviceTime: '11:00 s/d 13:00',
+                sermonStart: '11:30',
+                sermonEnd: '12:30',
+                session: "Ibadah Raya Youth D'Botanica",
+                speaker: 'Ps. Daniel Kurnia',
+                ministers: [
+                    { id: 'm1', division: 'mimbar', role: 'WL', name: 'Christian', checkIn: '' },
+                    { id: 'm2', division: 'mimbar', role: 'Singer', name: 'Gabriella', checkIn: '' },
+                    { id: 'm3', division: 'mimbar', role: 'Singer', name: 'Stephanie', checkIn: '' },
+                    { id: 'm4', division: 'mimbar', role: 'Pemusik', name: 'Joshua', checkIn: '' },
+                    { id: 'm5', division: 'mimbar', role: 'Pemusik', name: 'Matthew', checkIn: '' },
+                    { id: 'm6', division: 'mimbar', role: 'Pemusik', name: 'Valerie', checkIn: '' },
+                    { id: 'h1', division: 'helps', role: 'Operator Sound', name: 'Kevin', checkIn: '' },
+                    { id: 'h2', division: 'helps', role: 'Lighting', name: 'Samuel', checkIn: '' },
+                    { id: 'mm1', division: 'multimedia', role: 'Slide / LCD', name: 'Michelle', checkIn: '' },
+                    { id: 'mm2', division: 'multimedia', role: 'Kameramen', name: 'Daniel', checkIn: '' }
+                ],
+                attendance: {
+                    totalPria: 0,
+                    totalWanita: 0,
+                    baruPria: 0,
+                    baruWanita: 0
+                },
+                survey: {
+                    informants: [
+                        { id: 1, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 2, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 3, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 4, locked: false, scores: [0, 0, 0, 0, 0] },
+                        { id: 5, locked: false, scores: [0, 0, 0, 0, 0] }
+                    ]
+                },
+                feedback: '',
+                savedSections: {
+                    ministers: false,
+                    info: false,
+                    attendance: false,
+                    survey: false,
+                    feedback: false
+                },
+                gembalaEval: {
+                    scores: {},
+                    followUpCategories: [],
+                    followUpNote: '',
+                    followUpStatus: 'Tidak Perlu Tindak Lanjut',
+                    savedAt: ''
+                }
+            };
+        }
+
+        if (!localStorage.getItem(STORAGE_KEY)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(getDefaultState()));
+        }
+
+        function updateStateBadge() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            const badge = document.getElementById('current-state-badge');
+
+            const map = {
+                belum: { text: 'Status: Belum Diisi', cls: 'badge badge-neutral' },
+                belum_selesai: { text: 'Status: Draft Tersimpan', cls: 'badge badge-warning' },
+                sudah_diisi: { text: 'Status: Siap Dikirim', cls: 'badge badge-success' },
+                terkirim: { text: 'Status: Terkirim', cls: 'badge badge-warning' },
+                revisi: { text: 'Status: Perlu Revisi', cls: 'badge badge-danger' },
+                disetujui: { text: 'Status: Disetujui', cls: 'badge badge-success' }
+            };
+            const current = map[data.status] || map.belum;
+            badge.textContent = current.text;
+            badge.className = current.cls;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('sim-toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        function resetDemoData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(getDefaultState()));
+            updateStateBadge();
+            showToast('✓ Data simulasi berhasil di-reset ke kondisi awal ibadah.');
+        }
+
+        function simulateRevisionState() {
+            const state = getDefaultState();
+            state.status = 'revisi';
+            state.revisionNote = 'Total jemaat baru (5 orang) belum sinkron dengan catatan meja penyambutan, mohon dicek kembali.';
+            state.attendance = { totalPria: 72, totalWanita: 78, baruPria: 2, baruWanita: 3 };
+            state.ministers[0].checkIn = '09:05';
+            state.ministers[1].checkIn = '09:10';
+            state.ministers[2].checkIn = '09:12';
+            state.survey.informants = [
+                { id: 1, locked: true, scores: [5, 4, 4, 5, 5] },
+                { id: 2, locked: true, scores: [4, 4, 4, 5, 5] },
+                { id: 3, locked: true, scores: [5, 4, 4, 4, 5] },
+                { id: 4, locked: true, scores: [4, 4, 5, 4, 5] },
+                { id: 5, locked: true, scores: [4, 4, 4, 5, 5] }
+            ];
+            state.savedSections = {
+                ministers: true,
+                info: true,
+                attendance: true,
+                survey: true,
+                feedback: false
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateStateBadge();
+            showToast('✓ Mode Revisi aktif! Silakan masuk sebagai Tim Usher.');
+        }
+
+        updateStateBadge();
+    </script>
+</body>
+
+</html>
