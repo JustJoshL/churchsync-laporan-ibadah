@@ -417,6 +417,13 @@
                     Tidak ada catatan tambahan.
                 </div>
             </section>
+            <!-- Tombol Edit (Hanya muncul jika status masih Menunggu Persetujuan) -->
+            <div id="edit-action-box" style="margin-top: 16px; display: none;">
+                <a href="form-usher.html"
+                    style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background-color: #FFC107; color: #1E293B; font-weight: 600; font-size: 14px; padding: 12px 16px; border-radius: 12px; text-decoration: none; box-sizing: border-box;">
+                    ✎ Edit Laporan
+                </a>
+            </div>
 
         </main>
     </div>
@@ -723,6 +730,12 @@
         }
 
         initDetail();
+
+        // Tampilkan tombol Edit hanya jika laporan belum disetujui
+        const statusPill = document.querySelector('.badge, .pill');
+        if (statusPill && statusPill.textContent.trim() === 'Menunggu Persetujuan') {
+            document.getElementById('edit-action-box').style.display = 'block';
+        }
     </script>
 </body>
 
